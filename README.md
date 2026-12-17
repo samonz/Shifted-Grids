@@ -85,13 +85,13 @@ If you want to read the core algorithm without inline PTX, ring buffers, or CUDA
 | CUDA Kahn Wavefront | MFD | 95.59 | 4.51 / 91.02 | 135.43 | 702.1 | 2.97× slower | 3,394 | `0.000000` | `[self-impl]` Global GPU Kahn wavefront (`benchmark_solvers/`) |
 | PyFastFlow (Persistent MFD) | MFD | 100.43 | 4.40 / 96.08 | 185.17 | 668.2 | 3.03× slower | 8,984 | `10.712890` | `[official]` GPU MFD (no 1/√2 diag weight; `0.0293` med. rel. err) |
 | YuenyeungSpTRSV (grid port) | MFD | 135.96 | 25.89 / 109.89 | 175.87 | 493.6 | 3.98× slower | 5,438 | `0.000000` | `[self-impl]` GPU SpTRSV port (Zhang/Su et al., TPDS 2021) |
-| GPU Coarsened DAG (16×16) | MFD | 136.80 | 6.00 / 130.80 | 176.73 | 490.6 | 4.36× slower | 3,970 | `0.000000` | `[self-impl]` Coarsened GrowLocal port (Böhnlein et al., IPDPS 2025) |
+| GPU Coarsened DAG (16×16) | MFD | 136.80 | 6.00 / 130.80 | 176.73 | 490.6 | 4.36× slower | 3,970 | `0.000000` | `[self-impl]` Coarsened GrowLocal port (Böhnlein et al., IPDPSW 2025) |
 | GPU Domain Decomp (32×32) | MFD | 416.80 | 4.55 / 412.22 | 457.57 | 161.0 | 10.77× slower | 2,882 | `0.000000` | `[self-impl]` Static 32×32 tiling port (Gondhalekar et al., PP26) |
 | *PyFastFlow SFD (`pointer_jump_push`)* | *SFD* | *60.80* | *0.91 / 59.89* | *144.97* | *1,103.8* | *1.79× slower* | *7,810* | *N/A (SFD)* | *`[official]` GPU SFD (included for reference)* |
 | *PyFastFlow SFD (`rake_compress`)* | *SFD* | *90.55* | *0.91 / 89.63* | *174.86* | *741.2* | *2.56× slower* | *12,522* | *N/A (SFD)* | *`[official]` GPU SFD (included for reference)* |
 | *Optimized Tile-Packed SFD (`rake_compress`, ours)* | *SFD* | *20.59* | *1.12 / 19.46* | *65.11* | *3,259.8* | *0.64× (1.56× faster)* | *2,186* | *N/A (SFD)* | *Independent tile-packed SFD inspired by FastFlow (Jain et al., 2024; `benchmark_solvers/`)* |
 
-> *Note on `[self-impl]` baselines:* There are no public GPU MFD implementations of YuenyeungSpTRSV, Coarsened GrowLocal, or Static Domain Decomposition for DEM grids, so we wrote CUDA ports (using the same `--fmad=false` `float32` weights and CUDA Graphs where applicable) in [`benchmark_solvers/`](benchmark_solvers/). All four match Shifted Grids with 100.00% bit-for-bit agreement.
+> *Note on `[self-impl]` baselines:* YuenyeungSpTRSV, GrowLocal, and Gondhalekar et al. target general CSR sparse triangular solves (and Gondhalekar et al. has no public code) rather than 2D DEM grids. To benchmark their algorithms directly on DEM grids without CSR overhead, we wrote grid-specialized CUDA MFD ports (using the same `--fmad=false` `float32` weights and CUDA Graphs where applicable) in [`benchmark_solvers/`](benchmark_solvers/). All four match Shifted Grids with 100.00% bit-for-bit agreement.
 
 ### Scaling across resolutions (512²–8192²)
 
@@ -232,9 +232,9 @@ benchmark_all(dem)
 - **Quinn et al. (1991) / Freeman (1991):** Slope-proportional Multiple Flow Direction (MFD) routing with $1/\sqrt{2}$ diagonal weighting.
 - **FastFlow:** A. Jain, B. Kerbl, J. Gain, B. Finley, & G. Cordonnier, *"FastFlow: GPU Acceleration of Flow and Depression Routing for Landscape Simulation"*, Computer Graphics Forum (Pacific Graphics), 2024.
 - **PyFastFlow:** GPU flow routing and accumulation — [github.com/bgailleton/pyfastflow](https://github.com/bgailleton/pyfastflow)
-- **YuenyeungSpTRSV:** J. Zhang, Z. Su, et al., *"YuenyeungSpTRSV: Thread-Level and Warp-Level Fusion for Sparse Triangular Solve on GPUs"*, IEEE TPDS, 2021.
-- **Coarsened DAG (GrowLocal):** T. Böhnlein et al., *"Multilevel DAG Partitioning / Coarsened GrowLocal"*, IEEE IPDPS, 2025.
-- **GPU Domain Decomposition:** A. Gondhalekar et al., *"Shared-Memory Static Tile Domain Decomposition for Grid DAGs"*, SIAM PP26, 2025/2026.
+- **YuenyeungSpTRSV:** F. Zhang, J. Su, et al., *"YuenyeungSpTRSV: A Thread-Level and Warp-Level Fusion Synchronization-Free Sparse Triangular Solve"*, IEEE TPDS, 2021 — [github.com/JiyaSu/YuenyeungSpTRSV](https://github.com/JiyaSu/YuenyeungSpTRSV)
+- **Coarsened DAG (GrowLocal):** T. Böhnlein, P. A. Papp, R. S. Steiner, & A.-J. N. Yzelman, *"Efficient Parallel Scheduling for Sparse Triangular Solvers"*, IEEE IPDPSW, 2025 (`arXiv:2503.05408`) — [github.com/Algebraic-Programming/OneStopParallel](https://github.com/Algebraic-Programming/OneStopParallel)
+- **GPU Domain Decomposition:** A. Gondhalekar, K. Haugen, T. Gibson, & W.-c. Feng, *"Mapping Sparse Triangular Solves to GPUs via Fine-grained Domain Decomposition"*, SIAM PP26, 2026 (`arXiv:2508.04917`).
 - **RichDEM:** R. Barnes, *"RichDEM: Terrain Analysis Software"* — [github.com/r-barnes/richdem](https://github.com/r-barnes/richdem)
 - **Fastscapelib:** B. Bovy et al., *"Fastscapelib: A C++/Python library for landscape evolution modeling"* — [github.com/fastscape-lem/fastscapelib](https://github.com/fastscape-lem/fastscapelib)
 - **xarray-spatial:** Makepath, *"xarray-spatial: Raster-based Spatial Analytics for Python"* — [github.com/makepath/xarray-spatial](https://github.com/makepath/xarray-spatial)
