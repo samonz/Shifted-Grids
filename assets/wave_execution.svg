@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 265" width="680" height="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="wa-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="wa-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Card Background -->
+  <rect width="680" height="265" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Ring Buffer (Left) -->
+  <g transform="translate(36, 62)">
+    <rect x="0" y="0" width="124" height="128" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="62" y="23" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Ring Buffer</text>
+
+    <!-- Crisp segmented ring buffer: r=30, circumference=188.5, 12 slots -> each slot ~13px dash, 2.7px gap -->
+    <g transform="translate(62, 76)">
+      <!-- Base empty slots (12 evenly spaced segments) -->
+      <circle cx="0" cy="0" r="30" fill="none" stroke="#e2e8f0" stroke-width="10"
+              stroke-dasharray="12.7 3.008" transform="rotate(-90)"/>
+      <!-- Active read slots (4 blue segments: 0..3) -->
+      <circle cx="0" cy="0" r="30" fill="none" stroke="#2563eb" stroke-width="10"
+              stroke-dasharray="12.7 3.008 12.7 3.008 12.7 3.008 12.7 200" transform="rotate(-90)"/>
+      <!-- Next-wave write slots (3 green segments: 4..6) -->
+      <circle cx="0" cy="0" r="30" fill="none" stroke="#10b981" stroke-width="10"
+              stroke-dasharray="12.7 3.008 12.7 3.008 12.7 200" transform="rotate(30)"/>
+      <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">SRAM</text>
+    </g>
+  </g>
+
+  <!-- Arrows from Ring to Parallel Lanes -->
+  <path d="M 160 104 L 214 88" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wa)"/>
+  <path d="M 160 144 L 214 160" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wa)"/>
+
+  <!-- 256 Threads Header above Same Wave -->
+  <text x="338" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">256 Threads</text>
+
+  <!-- Parallel Wave Box (Center) -->
+  <g transform="translate(220, 34)">
+    <rect x="0" y="0" width="236" height="176" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="118" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">SAME WAVE (CONCURRENT)</text>
+
+    <!-- Gather -->
+    <rect x="16" y="32" width="204" height="58" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="118" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Gather (64 threads)</text>
+    <text x="118" y="75" text-anchor="middle" font-size="11" fill="#3b82f6">Sum 8 neighbors → Publish</text>
+
+    <!-- Tell -->
+    <rect x="16" y="102" width="204" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="118" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Tell (192 threads)</text>
+    <text x="118" y="145" text-anchor="middle" font-size="11" fill="#059669">Notify &amp; unlock receivers</text>
+  </g>
+
+  <!-- Outputs (Right) -->
+  <g transform="translate(504, 58)">
+    <rect x="0" y="0" width="136" height="50" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="68" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">In-Tile Ready</text>
+    <text x="68" y="38" text-anchor="middle" font-size="10.5" fill="#059669">Next wave</text>
+  </g>
+
+  <g transform="translate(504, 138)">
+    <rect x="0" y="0" width="136" height="50" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="68" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Cross-Tile</text>
+    <text x="68" y="38" text-anchor="middle" font-size="10.5" fill="#d97706">Next epoch</text>
+  </g>
+
+  <!-- Routing arrows -->
+  <path d="M 456 156 L 478 156 L 478 83 L 498 83" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#wa-g)"/>
+  <path d="M 456 168 L 498 168" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#wa-a)"/>
+
+  <!-- Loopback with single sync -->
+  <path d="M 572 58 L 572 30 L 656 30 L 656 234 L 98 234 L 98 196" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#wa-g)"/>
+  <rect x="262" y="222" width="152" height="24" rx="12" fill="#0f172a"/>
+  <text x="338" y="238" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">1× __syncthreads()</text>
+</svg>

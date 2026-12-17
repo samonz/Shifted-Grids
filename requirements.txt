@@ -1,0 +1,5 @@
+numpy>=1.24
+# Install the CuPy wheel matching your CUDA toolkit version:
+#   CUDA 12.x: cupy-cuda12x
+#   CUDA 13.x: cupy-cuda13x
+cupy-cuda12x

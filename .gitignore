@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.npy
+*.png
+*.tif
+*.tiff
+.venv/
+.cuda-cache/
+.pytest_cache/
