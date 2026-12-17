@@ -224,7 +224,6 @@ benchmark_all(dem)
 - [`shifted_grids.py`](shifted_grids.py) — Python wrapper (`ShiftedGridSolver`, `accumulate_mfd`).
 - [`shifted_grids_benchmark.py`](shifted_grids_benchmark.py) — Benchmarking suite, solver registry, synthetic DEM generator, and CLI.
 - [`benchmark_solvers/`](benchmark_solvers/) — CUDA baseline ports (`cuda_kahn.cu`, `yuenyeung_sptrsv.cu`, `gpu_coarsened_dag.cu`, `gpu_domain_decomp.cu`) and our tile-packed SFD reference kernel (`optimized_sfd_rake.cu`).
-- [`benchmark_summary.csv`](benchmark_summary.csv) — Saved 8192 × 8192 (50-DEM) RTX 4080 benchmark summary.
 - [`assets/`](assets/) — SVG diagrams of the algorithm.
 - [`LICENSE`](LICENSE) — GNU Affero General Public License v3.0 (AGPL-3.0).
 
